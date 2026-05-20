@@ -1,0 +1,191 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #323130;
+  background: #fff;
+  padding: 16px;
+}
+
+/* ── States ─────────────────────────────────────────────── */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edebe9;
+}
+.header h2 { font-size: 15px; font-weight: 600; color: #0078d4; }
+
+/* ── PBI info card ───────────────────────────────────────── */
+.pbi-card {
+  background: #f3f2f1;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+.pbi-card .pbi-id { font-size: 11px; color: #605e5c; margin-bottom: 4px; }
+.pbi-card .pbi-title { font-size: 14px; font-weight: 600; }
+.pbi-card .pbi-state {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #0078d4;
+  color: #fff;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border: none;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-primary { background: #0078d4; color: #fff; }
+.btn-primary:hover { background: #106ebe; }
+.btn-primary:disabled { background: #a19f9d; cursor: not-allowed; }
+.btn-success { background: #107c10; color: #fff; }
+.btn-success:hover { background: #0b6a0b; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid #8a8886;
+  color: #323130;
+}
+.btn-outline:hover { background: #f3f2f1; }
+
+/* ── Spinner ─────────────────────────────────────────────── */
+.spinner {
+  text-align: center;
+  padding: 40px 0;
+  color: #605e5c;
+}
+.spinner-ring {
+  width: 36px; height: 36px;
+  border: 3px solid #edebe9;
+  border-top-color: #0078d4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Error ───────────────────────────────────────────────── */
+.error-box {
+  background: #fde7e9;
+  border-left: 3px solid #d13438;
+  padding: 10px 12px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 16px;
+  font-size: 12px;
+  color: #a4262c;
+}
+
+/* ── Test case list ──────────────────────────────────────── */
+.section-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: #323130;
+}
+.tc-list { margin-bottom: 16px; }
+.tc-item {
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.tc-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #faf9f8;
+  cursor: pointer;
+  user-select: none;
+}
+.tc-header:hover { background: #f3f2f1; }
+.tc-priority {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 2px;
+  color: #fff;
+  min-width: 56px;
+  text-align: center;
+}
+.p1 { background: #d13438; }
+.p2 { background: #d83b01; }
+.p3 { background: #ca5010; }
+.p4 { background: #8a8886; color: #fff; }
+.tc-title { flex: 1; font-weight: 500; font-size: 13px; }
+.tc-remove {
+  background: none; border: none; cursor: pointer;
+  color: #a19f9d; font-size: 16px; padding: 0 4px;
+}
+.tc-remove:hover { color: #d13438; }
+.tc-steps {
+  display: none;
+  padding: 0 12px 10px;
+  border-top: 1px solid #edebe9;
+}
+.tc-steps.open { display: block; }
+.tc-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #faf9f8;
+  font-size: 12px;
+}
+.tc-step:last-child { border-bottom: none; }
+.tc-step-label { font-weight: 600; color: #605e5c; font-size: 10px; margin-bottom: 2px; }
+
+/* ── Actions bar ─────────────────────────────────────────── */
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* ── Success screen ──────────────────────────────────────── */
+.success-box {
+  text-align: center;
+  padding: 32px 16px;
+}
+.success-icon { font-size: 48px; margin-bottom: 12px; }
+.success-box h3 { font-size: 16px; margin-bottom: 8px; color: #107c10; }
+.success-box p { color: #605e5c; margin-bottom: 20px; }
+.plan-link {
+  display: inline-block;
+  padding: 8px 20px;
+  background: #0078d4;
+  color: #fff;
+  border-radius: 2px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.plan-link:hover { background: #106ebe; }
+
+/* ── Custom fields ───────────────────────────────────────── */
+.custom-fields { margin-bottom: 16px; }
+.field-row { margin-bottom: 10px; }
+.field-row label { display: block; font-weight: 600; font-size: 12px; margin-bottom: 4px; }
+.field-row select, .field-row input {
+  width: 100%; padding: 6px 8px;
+  border: 1px solid #8a8886; border-radius: 2px;
+  font-size: 13px; font-family: inherit;
+}
+.field-row select:focus, .field-row input:focus {
+  outline: none; border-color: #0078d4;
+}

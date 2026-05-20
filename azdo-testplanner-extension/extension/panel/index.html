@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Test Plan Generator</title>
+  <link rel="stylesheet" href="app.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vss-web-extension-sdk@5.141.0/lib/VSS.SDK.min.js"></script>
+</head>
+<body>
+
+  <!-- Global error banner -->
+  <div id="error-box" class="error-box" style="display:none;"></div>
+
+  <!-- ── Screen: Loading ───────────────────────────────── -->
+  <div id="screen-loading" class="screen active">
+    <div class="spinner">
+      <div class="spinner-ring"></div>
+      <div id="loading-msg">Loading...</div>
+    </div>
+  </div>
+
+  <!-- ── Screen: Ready (PBI loaded, not yet generated) ─── -->
+  <div id="screen-ready" class="screen">
+    <div class="header">
+      <h2>🤖 AI Test Plan Generator</h2>
+    </div>
+
+    <div class="pbi-card">
+      <div class="pbi-id" id="pbi-id"></div>
+      <div class="pbi-title" id="pbi-title"></div>
+      <span class="pbi-state" id="pbi-state"></span>
+    </div>
+
+    <div id="custom-fields-container" class="custom-fields"></div>
+
+    <div class="actions">
+      <button id="btn-generate" class="btn btn-primary">
+        ✨ Generate Test Cases
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Screen: Review generated test cases ───────────── -->
+  <div id="screen-review" class="screen">
+    <div class="header">
+      <h2>🤖 Review Test Cases</h2>
+    </div>
+
+    <div class="pbi-card">
+      <div class="pbi-id" id="pbi-id-review"></div>
+      <div class="pbi-title" id="pbi-title-review"></div>
+    </div>
+
+    <p class="section-title" id="tc-count"></p>
+    <p style="font-size:12px;color:#605e5c;margin-bottom:10px;">
+      Click a test case to expand its steps. Remove any you don't need before creating the plan.
+    </p>
+
+    <div class="tc-list" id="tc-list"></div>
+
+    <div class="actions">
+      <button id="btn-create" class="btn btn-success">
+        ✅ Create Draft Test Plan
+      </button>
+      <button id="btn-regenerate" class="btn btn-outline">
+        🔄 Regenerate
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Screen: Success ───────────────────────────────── -->
+  <div id="screen-success" class="screen">
+    <div class="success-box">
+      <div class="success-icon">🎉</div>
+      <h3 id="success-plan-name"></h3>
+      <p id="success-tc-count"></p>
+      <p id="approve-note" style="margin-top:8px;"></p>
+      <br/>
+      <a id="success-link" class="plan-link" href="#" target="_blank">
+        Open Test Plan in Azure DevOps
+      </a>
+      <br/><br/>
+      <button id="btn-approve" class="btn btn-success">
+        🚀 Activate Plan (Make Visible to Team)
+      </button>
+      <br/><br/>
+      <button id="btn-back" class="btn btn-outline">
+        ← Back to Test Cases
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Sync PBI card to review screen
+    document.getElementById('btn-generate').addEventListener('click', function() {
+      document.getElementById('pbi-id-review').textContent =
+        document.getElementById('pbi-id').textContent;
+      document.getElementById('pbi-title-review').textContent =
+        document.getElementById('pbi-title').textContent;
+    }, true);
+  </script>
+</body>
+</html>

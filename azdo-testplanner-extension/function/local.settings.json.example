@@ -1,0 +1,12 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "ADO_ORG": "YOUR_ORG.visualstudio.com",
+    "ADO_PROJECT": "YOUR_ADO_PROJECT",
+    "ADO_PAT": "YOUR_ADO_PAT_HERE",
+    "ANTHROPIC_API_KEY": "YOUR_ANTHROPIC_API_KEY_HERE",
+    "ALLOWED_ORIGIN": "https://YOUR_ORG.visualstudio.com"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "azdo-testplanner": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["ABSOLUTE_PATH_TO/azure-devops-ai-tools/azdo-testplanner-mcp/dist/index.js"],
+      "env": {
+        "ADO_ORG": "YOUR_ORG.visualstudio.com",
+        "ADO_PROJECT": "YOUR_ADO_PROJECT",
+        "ADO_PAT": "YOUR_ADO_PAT_HERE"
+      }
+    }
+  }
+}

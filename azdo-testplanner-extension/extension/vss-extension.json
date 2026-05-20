@@ -1,0 +1,36 @@
+{
+  "manifestVersion": 1,
+  "id": "azdo-testplanner",
+  "name": "AI Test Plan Generator",
+  "version": "1.0.0",
+  "publisher": "your-publisher-id",
+  "description": "Generate test plans and test cases automatically from PBIs using AI. Click a button on any PBI to generate, review, and create a test plan in Azure DevOps Test Plans.",
+  "categories": ["Azure Boards"],
+  "tags": ["test plan", "test cases", "AI", "QA", "automation"],
+  "icons": {
+    "default": "images/logo.png"
+  },
+  "files": [
+    { "path": "panel", "addressable": true },
+    { "path": "images", "addressable": true }
+  ],
+  "contributions": [
+    {
+      "id": "test-plan-generator-tab",
+      "type": "ms.vss-work-web.work-item-form-page",
+      "description": "AI Test Plan Generator tab on work items",
+      "targets": ["ms.vss-work-web.work-item-form"],
+      "properties": {
+        "name": "🤖 Test Plan",
+        "uri": "panel/index.html"
+      }
+    }
+  ],
+  "scopes": [
+    "vso.work",
+    "vso.work_write",
+    "vso.test",
+    "vso.test_write"
+  ],
+  "baseUri": "__DEPLOYMENT_URL__"
+}

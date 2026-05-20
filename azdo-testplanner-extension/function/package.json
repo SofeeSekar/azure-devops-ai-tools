@@ -1,0 +1,20 @@
+{
+  "name": "azdo-testplanner-function",
+  "version": "1.0.0",
+  "description": "Azure Function backend for ADO Test Plan Generator extension",
+  "main": "dist/src/functions/api.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "npm run build && func start",
+    "start": "func start"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "@azure/functions": "^4.5.0",
+    "azure-devops-node-api": "^14.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.3"
+  }
+}
